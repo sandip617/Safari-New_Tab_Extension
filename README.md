@@ -107,13 +107,16 @@ Safari extensions ship inside a small macOS app, so you build it once with Xcode
    cd Safari-New_Tab_Extension
    ./scripts/build-safari.sh
    ```
-   The app is written to `safari-app/build/Build/Products/Release/NN Tab.app`, signed with your Apple Development certificate.
+   The script builds the app, signs it with your Apple Development certificate, installs it to `/Applications/NN Tab.app` and opens it once.
    Set your own team with `TEAM_ID=XXXXXXXXXX ./scripts/build-safari.sh` (find it in Xcode → Settings → Accounts).
-2. Open `NN Tab.app` once, then Safari → Settings → Extensions → enable **NN Tab**.
+   Works on macOS 11 Big Sur or later.
+2. Safari → Settings → Extensions → enable **NN Tab**.
 3. Safari → Settings → General → **New tabs open with** → NN Tab.
 4. Click the NN Tab toolbar button → **Allow on all websites** (needed to fetch bookmark icons).
 
 After changing code, run the build script again and reopen Safari.
+
+**NN Tab disappeared from Safari?** This happens if the app was removed or the project folder was moved before this fix. Run `./scripts/build-safari.sh` again — it reinstalls the app to `/Applications` and re-registers the extension.
 
 Safari differences: no ChatGPT button, full-width layout, and Settings opens in a tab instead of a popup.
 

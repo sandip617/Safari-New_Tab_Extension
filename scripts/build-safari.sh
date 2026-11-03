@@ -4,7 +4,7 @@
 #   1. Copies the extension files into dist/safari
 #   2. Writes a Safari manifest (no toolbar popup: the button opens Settings in a tab)
 #   3. Creates the Xcode project in safari-app/ (first run only)
-#   4. Builds NN Tab.app into safari-app/build
+#   4. Builds NN Tab.app into safari-app/build and installs it to /Applications
 #
 # Usage: ./scripts/build-safari.sh
 set -euo pipefail
@@ -54,6 +54,18 @@ xcodebuild -project "$APP_DIR/NN Tab/NN Tab.xcodeproj" \
     -quiet build
 
 APP="$APP_DIR/build/Build/Products/Release/NN Tab.app"
+
+# Install into /Applications so Safari always finds the extension, even if
+# this project folder is later moved, renamed or deleted.
+echo "→ Installing to /Applications"
+rm -rf "/Applications/NN Tab.app"
+cp -R "$APP" /Applications/
+LSREGISTER=/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister
+"$LSREGISTER" -u "$APP" 2>/dev/null || true
+"$LSREGISTER" -f "/Applications/NN Tab.app"
+pluginkit -a "/Applications/NN Tab.app/Contents/PlugIns/NN Tab Extension.appex" || true
+open "/Applications/NN Tab.app"
+
 echo ""
-echo "✓ Built: $APP"
-echo "  Next: open it once, then enable NN Tab in Safari → Settings → Extensions."
+echo "✓ Installed: /Applications/NN Tab.app"
+echo "  Next: Safari → Settings → Extensions → tick NN Tab."
