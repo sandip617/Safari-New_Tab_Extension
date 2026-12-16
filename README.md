@@ -17,6 +17,14 @@
   <img src="https://img.shields.io/badge/Safari-Extension-006CFF?style=flat-square&logo=safari&logoColor=white" alt="Safari Extension" />
 </p>
 
+<p align="center">
+  <a href="https://itzsandippal.com/projects/nn-tab/"><img src="https://img.shields.io/badge/Download_%26_install_guide-2FA084?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Download and install guide" /></a>
+</p>
+
+<p align="center">
+  <img src="https://itzsandippal.com/projects/nn-tab/01-new-tab.jpg" alt="NN Tab new tab page" width="100%" />
+</p>
+
 ---
 
 ## ✨ Features
