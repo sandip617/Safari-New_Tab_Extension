@@ -58,31 +58,31 @@ const SUBDOMAIN_ICON_OVERRIDES = {
         'https://www.gstatic.com/images/branding/product/2x/meet_2020q4_48dp.png'
     ],
     'maps.google.com': [
-        'https://www.gstatic.com/images/branding/product/2x/maps_2020q4_48dp.png'
+        'https://www.gstatic.com/images/branding/product/2x/maps_96dp.png'
     ],
     'photos.google.com': [
-        'https://www.gstatic.com/images/branding/product/2x/photos_2020q4_48dp.png'
+        'https://www.gstatic.com/images/branding/product/2x/photos_96dp.png'
     ],
     'translate.google.com': [
-        'https://www.gstatic.com/images/branding/product/2x/translate_2020q4_48dp.png'
+        'https://www.gstatic.com/images/branding/product/2x/translate_96dp.png'
     ],
     'forms.google.com': [
         'https://www.gstatic.com/images/branding/product/2x/forms_2020q4_48dp.png'
     ],
     'classroom.google.com': [
-        'https://www.gstatic.com/images/branding/product/2x/classroom_2020q4_48dp.png'
+        'https://www.gstatic.com/images/branding/product/2x/classroom_96dp.png'
     ],
     'chat.google.com': [
         'https://www.gstatic.com/images/branding/product/2x/chat_2020q4_48dp.png'
     ],
     'contacts.google.com': [
-        'https://www.gstatic.com/images/branding/product/2x/contacts_2020q4_48dp.png'
+        'https://www.gstatic.com/images/branding/product/2x/contacts_96dp.png'
     ],
     'earth.google.com': [
-        'https://www.gstatic.com/images/branding/product/2x/earth_2020q4_48dp.png'
+        'https://www.gstatic.com/images/branding/product/2x/earth_96dp.png'
     ],
     'news.google.com': [
-        'https://www.gstatic.com/images/branding/product/2x/googlenews_2020q4_48dp.png'
+        'https://www.gstatic.com/images/branding/product/2x/news_96dp.png'
     ],
     // Other common subdomains
     'music.youtube.com': [
