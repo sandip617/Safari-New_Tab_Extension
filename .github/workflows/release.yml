@@ -1,8 +1,11 @@
-# Push a tag like v1.23 and this builds NN-Tab-for-Chrome.zip and publishes a GitHub Release.
-# The tag must match "version" in manifest.json.
+# Makes a GitHub Release with NN-Tab-for-Chrome.zip.
+# Run it from the Actions tab (Release -> Run workflow). It reads "version" from
+# manifest.json, creates the tag v<version> and publishes the release.
+# Pushing a tag like v1.23 also works.
 name: Release
 
 on:
+  workflow_dispatch:
   push:
     tags: ['v*']
 
@@ -15,10 +18,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Check the tag matches manifest.json
+      - name: Read the version
         run: |
           v=$(python3 -c "import json;print(json.load(open('manifest.json'))['version'])")
-          [ "v$v" = "$GITHUB_REF_NAME" ] || { echo "Tag $GITHUB_REF_NAME does not match manifest version $v"; exit 1; }
+          echo "TAG=v$v" >> "$GITHUB_ENV"
+          if [ "$GITHUB_REF_TYPE" = "tag" ] && [ "$GITHUB_REF_NAME" != "v$v" ]; then
+            echo "Tag $GITHUB_REF_NAME does not match manifest version $v"; exit 1
+          fi
 
       - name: Build NN-Tab-for-Chrome.zip
         run: |
@@ -30,6 +36,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" NN-Tab-for-Chrome.zip \
-            --title "NN Tab ${GITHUB_REF_NAME#v}" \
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release $TAG already exists, nothing to do. Bump the version in manifest.json first."; exit 1
+          fi
+          gh release create "$TAG" NN-Tab-for-Chrome.zip \
+            --target "$GITHUB_SHA" \
+            --title "NN Tab ${TAG#v}" \
             --notes-file .github/release-notes.md
