@@ -1,0 +1,18 @@
+NN Tab for Chrome, Edge and Brave
+=================================
+
+1. Unzip this file. You get a folder called NN-Tab-for-Chrome.
+   Keep the folder somewhere safe (for example Documents), because the
+   browser loads NN Tab from it.
+2. Open chrome://extensions (or edge://extensions, brave://extensions).
+3. Turn on "Developer mode" (top right).
+4. Click "Load unpacked" and pick the NN-Tab-for-Chrome folder.
+5. Open a new tab. Chrome may ask "Keep this change?" - choose Keep.
+
+Updating: download the new zip, replace the folder, then click the
+reload arrow on NN Tab in chrome://extensions.
+
+Using Safari on a Mac? See the guide:
+https://itzsandippal.com/projects/nn-tab/
+
+Made by Sandip Pal - https://itzsandippal.com

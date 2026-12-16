@@ -1,0 +1,35 @@
+# Push a tag like v1.23 and this builds NN-Tab-for-Chrome.zip and publishes a GitHub Release.
+# The tag must match "version" in manifest.json.
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check the tag matches manifest.json
+        run: |
+          v=$(python3 -c "import json;print(json.load(open('manifest.json'))['version'])")
+          [ "v$v" = "$GITHUB_REF_NAME" ] || { echo "Tag $GITHUB_REF_NAME does not match manifest version $v"; exit 1; }
+
+      - name: Build NN-Tab-for-Chrome.zip
+        run: |
+          mkdir -p out/NN-Tab-for-Chrome
+          cp -R index.html backup.html tab.png css js manifest.json LICENSE scripts/HOW-TO-INSTALL.txt out/NN-Tab-for-Chrome/
+          cd out && zip -qr -X ../NN-Tab-for-Chrome.zip NN-Tab-for-Chrome
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" NN-Tab-for-Chrome.zip \
+            --title "NN Tab ${GITHUB_REF_NAME#v}" \
+            --notes-file .github/release-notes.md
