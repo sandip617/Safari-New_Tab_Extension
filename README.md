@@ -128,12 +128,16 @@ After changing code, run the build script again and reopen Safari.
 
 Safari differences: no ChatGPT button, full-width layout, and Settings opens in a tab instead of a popup.
 
-### Chrome
+### Chrome, Edge or Brave
 
-1. Clone or download this repo.
+1. Download **`NN-Tab-for-Chrome.zip`** from the [latest release](https://github.com/sandip617/Safari-New_Tab_Extension/releases/latest) and unzip it.
 2. Open `chrome://extensions/` and turn on **Developer mode**.
-3. Click **Load unpacked** and select the repo folder (the one with `manifest.json`).
+3. Click **Load unpacked** and select the `NN-Tab-for-Chrome` folder.
 4. Open a new tab.
+
+### Making a new release
+
+Change `"version"` in `manifest.json`, push, then open **Actions → Release → Run workflow**. It builds `NN-Tab-for-Chrome.zip` and publishes the release by itself.
 
 ---
 
