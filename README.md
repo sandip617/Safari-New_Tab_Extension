@@ -11,7 +11,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/Manifest-V3-blue?style=flat-square" alt="Manifest V3" />
-  <img src="https://img.shields.io/badge/Version-1.21-green?style=flat-square" alt="Version" />
+  <a href="https://github.com/sandip617/Safari-New_Tab_Extension/releases/latest"><img src="https://img.shields.io/badge/Version-1.22-green?style=flat-square" alt="Version" /></a>
   <img src="https://img.shields.io/badge/License-MIT-yellow?style=flat-square" alt="License" />
   <img src="https://img.shields.io/badge/Chrome-Extension-4285F4?style=flat-square&logo=googlechrome&logoColor=white" alt="Chrome Extension" />
   <img src="https://img.shields.io/badge/Safari-Extension-006CFF?style=flat-square&logo=safari&logoColor=white" alt="Safari Extension" />
